@@ -1,0 +1,17 @@
+[project]
+name = "aijigyasa-nodes"
+description = "Video preview and editing bridges, drift correction, prompt queueing, a clip vault, an API key vault, notes and workflow controls for ComfyUI."
+version = "1.0.0"
+license = { file = "LICENSE" }
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["imageio-ffmpeg"]
+
+[project.urls]
+Repository = "https://github.com/AIJigyasa/comfyui-aijigyasa-nodes"
+"Bug Tracker" = "https://github.com/AIJigyasa/comfyui-aijigyasa-nodes/issues"
+
+[tool.comfy]
+PublisherId = "aijigyasa"
+DisplayName = "AI Jigyasa Nodes"
+Icon = "https://raw.githubusercontent.com/AIJigyasa/comfyui-aijigyasa-nodes/main/icon.png"

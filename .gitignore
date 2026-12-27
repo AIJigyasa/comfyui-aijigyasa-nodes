@@ -1,0 +1,12 @@
+# never ship saved keys
+api_keys.json
+api_keys.json.tmp
+aijigyasa_keys_location.txt
+.env
+
+# local files
+__pycache__/
+.ruff_cache/
+.vscode/
+.idea/
+node.zip
