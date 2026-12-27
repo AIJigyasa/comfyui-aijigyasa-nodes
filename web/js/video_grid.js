@@ -41,7 +41,7 @@ app.registerExtension({
                 "background:#111;border-radius:4px;overflow:hidden;user-select:none;";
 
             const grid = document.createElement("div");
-            grid.style.cssText = "flex:1;min-height:0;display:grid;gap:2px;background:#000;";
+            grid.style.cssText = "flex:1 1 auto;min-height:0;aspect-ratio:16/9;display:grid;gap:2px;background:#000;";
             const empty = document.createElement("div");
             empty.textContent = "run the workflow to load clips";
             empty.style.cssText = "margin:auto;font:11px monospace;color:#777;";
@@ -136,6 +136,7 @@ app.registerExtension({
                     t.style.display = st.focus < 0 || st.focus === i ? "block" : "none";
                     t.style.outline = st.focus === i ? `2px solid ${BRAND_YELLOW}` : "none";
                 });
+                grid.style.aspectRatio = `${st.cols} / ${Math.max(st.rows, 1) * st.aspect}`;
                 resizeNode();
             };
 

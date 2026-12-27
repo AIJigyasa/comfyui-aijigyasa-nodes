@@ -43,7 +43,7 @@ app.registerExtension({
             // ---------- video area (wipe compare) ----------
             const videoWrap = document.createElement("div");
             videoWrap.style.cssText =
-                "position:relative;flex:1;min-height:0;cursor:ew-resize;";
+                "position:relative;flex:1 1 auto;min-height:0;aspect-ratio:16/9;cursor:ew-resize;";
 
             const videoA = document.createElement("video");
             const videoB = document.createElement("video");
@@ -200,6 +200,7 @@ app.registerExtension({
                 try {
                     if (!videoA.videoWidth || !videoA.videoHeight) return;
                     this._vcAspect = videoA.videoHeight / videoA.videoWidth;
+                    videoWrap.style.aspectRatio = `${videoA.videoWidth} / ${videoA.videoHeight}`;
                     const h = this.computeSize()[1];
                     if (Number.isFinite(h)) this.setSize([this.size[0], h]);
                     this.graph?.setDirtyCanvas(true, true);

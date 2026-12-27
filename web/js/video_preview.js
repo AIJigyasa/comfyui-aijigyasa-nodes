@@ -64,6 +64,8 @@ app.registerExtension({
                 muteBtn.textContent = video.muted ? "🔇" : "🔊";
             });
 
+            // gives the player its height in Nodes 2.0, which ignores computeSize
+            container.style.aspectRatio = "16 / 9";
             container.append(video, muteBtn);
             forwardWheelToCanvas(container);
             container.addEventListener("dblclick", () => {
@@ -84,6 +86,7 @@ app.registerExtension({
                 try {
                     if (!video.videoWidth || !video.videoHeight) return;
                     node._vpAspect = video.videoHeight / video.videoWidth;
+                    container.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
                     const h = node.computeSize()[1];
                     if (Number.isFinite(h)) node.setSize([node.size[0], h]);
                     node.graph?.setDirtyCanvas(true, true);

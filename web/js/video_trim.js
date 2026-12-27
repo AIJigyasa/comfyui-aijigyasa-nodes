@@ -50,7 +50,7 @@ app.registerExtension({
                 "background:#111;border-radius:4px;overflow:hidden;user-select:none;";
 
             const videoWrap = document.createElement("div");
-            videoWrap.style.cssText = "position:relative;flex:1;min-height:0;";
+            videoWrap.style.cssText = "position:relative;flex:1 1 auto;min-height:0;aspect-ratio:16/9;";
             const video = document.createElement("video");
             video.muted = true;
             video.loop = false;
@@ -218,6 +218,7 @@ app.registerExtension({
                 try {
                     if (!video.videoWidth || !video.videoHeight) return;
                     node._vtAspect = video.videoHeight / video.videoWidth;
+                    videoWrap.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
                     const h = node.computeSize()[1];
                     if (Number.isFinite(h)) node.setSize([node.size[0], h]);
                     node.graph?.setDirtyCanvas(true, true);

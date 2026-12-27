@@ -1,7 +1,7 @@
 [project]
 name = "aijigyasa-nodes"
 description = "Video preview and editing bridges, drift correction, prompt queueing, a clip vault, an API key vault, notes and workflow controls for ComfyUI."
-version = "1.0.0"
+version = "1.0.1"
 license = { file = "LICENSE" }
 readme = "README.md"
 requires-python = ">=3.10"

@@ -61,8 +61,7 @@ function describe(info) {
     if (info?.models?.length) full.push("models: " + info.models.join(", "));
     if (gen) full.push(`generation time: ${gen} (queue start to vault)`);
     if (!info || !Object.keys(info).length) full.push("stored before settings were recorded");
-    return { short: short.filter(Boolean).join(" · "), full: full.join("
-") };
+    return { short: short.filter(Boolean).join(" · "), full: full.join("\n") };
 }
 
 const clipName = (c, i) => c?.name || `clip ${i + 1}`;
@@ -78,10 +77,12 @@ function syncClipOutputs(node, clips) {
     while (node.outputs.length < want) {
         node.addOutput(`clip_${node.outputs.length - FIXED_OUTPUTS + 1}`, "IMAGE");
     }
+    let removed = 0;
     while (node.outputs.length > want) {
         const last = node.outputs[node.outputs.length - 1];
         if (last.links?.length) break;
         node.removeOutput(node.outputs.length - 1);
+        removed++;
     }
     node.outputs.forEach((o, i) => {
         if (i < FIXED_OUTPUTS) return;
@@ -91,7 +92,9 @@ function syncClipOutputs(node, clips) {
         o.label = c ? `${clipName(c, k)} · ${secs}s` : `clip ${k + 1} (deleted)`;
     });
     const sz = node.computeSize();
-    if (Number.isFinite(sz[1])) node.setSize([node.size[0], Math.max(node.size[1], sz[1])]);
+    // a new node starts with all 16 clip sockets; without giving their rows back it stays very tall
+    const kept = node.size[1] - removed * (window.LiteGraph?.NODE_SLOT_HEIGHT || 20);
+    if (Number.isFinite(sz[1])) node.setSize([node.size[0], Math.max(kept, sz[1])]);
     node.graph?.setDirtyCanvas(true, true);
 }
 
@@ -126,7 +129,7 @@ app.registerExtension({
 
             const list = document.createElement("div");
             list.style.cssText =
-                "flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:4px;";
+                "flex:1 1 auto;min-height:0;max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:4px;";
 
             container.append(header, list);
             forwardWheelToCanvas(container, list);

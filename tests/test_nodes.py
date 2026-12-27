@@ -504,6 +504,31 @@ def test_multi_prompt_sends_the_queued_prompt_and_stops_when_done():
     check("multi prompt: a damaged list is reported", "damaged" in fails("", "[1]"))
 
 
+def test_web_scripts():
+    import shutil
+    import subprocess
+    js = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web", "js")
+
+    def read(name):
+        with open(os.path.join(js, name), encoding="utf-8") as f:
+            return f.read()
+
+    node = shutil.which("node")
+    if not node:
+        print("SKIP web scripts parse (node.js not installed)")
+    for name in sorted(os.listdir(js)) if node else []:
+        if name.endswith(".js"):
+            r = subprocess.run([node, "--input-type=module", "--check"], input=read(name).encode("utf-8"),
+                               capture_output=True, timeout=60)
+            check(f"a node panel never appears: {name} parses", r.returncode == 0,
+                  r.stderr.decode("utf-8", "replace")[:300])
+    for name in ("video_compare", "video_grid", "video_preview", "video_trim", "color_grade"):
+        src = read(name + ".js")
+        check(f"video player shows no picture in Nodes 2.0: {name}",
+              "aspectRatio" in src or "aspect-ratio" in src)
+    check("new Clip Vault node is very tall", "removed * (" in read("clip_vault.js"))
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):

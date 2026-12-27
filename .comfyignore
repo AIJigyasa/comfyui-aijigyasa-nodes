@@ -6,6 +6,7 @@ aijigyasa_keys_location.txt
 
 # development only
 tests/
+docs/
 __pycache__/
 .ruff_cache/
 .vscode/
